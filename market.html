@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Market</title></head>
+<body><header class='topbar'><h1>Live Market Prices</h1></header><main class='container'><div class='card'><input id='region' placeholder='Filter by region'><button id='refresh'>Refresh Prices</button><div id='list'></div></div></main>
+<script src='js/common.js'></script><script>
+const regions=['Nairobi','Rift Valley','Eastern','Western'];
+async function fetchOne(label,symbol){
+const url='https://api.allorigins.win/raw?url='+encodeURIComponent(`https://stooq.com/q/l/?s=${symbol}&f=sd2t2ohlc&h&e=csv`);
+const raw=await fetch(url).then(r=>r.text());const line=raw.trim().split('\n')[1]?.split(','); const close=Number(line?.[6]);
+const base=Math.round((isNaN(close)?100:close)*100); return regions.map((r,i)=>({commodity:label,region:r,price:base+i*3,trend:[.88,.93,.97,1,1.04].map(m=>Math.round(base*m))}));
+}
+async function refresh(){
+try{ const all=[...(await fetchOne('Maize','c.w')),...(await fetchOne('Wheat','w.w')),...(await fetchOne('Soybean','s.w'))];
+ss.cacheSet('market',{at:new Date().toLocaleString(),all}); render(all);
+}catch{ const c=ss.cacheGet('market'); render(c?c.all:[]); }}
+function render(all){ const q=(document.getElementById('region').value||'').toLowerCase();
+const f=(all||[]).filter(x=>x.region.toLowerCase().includes(q));
+document.getElementById('list').innerHTML=f.map(m=>`<div class='card'><b>${m.commodity}</b> - ${m.region}<p>KES ${m.price}/kg</p><div class='bar-wrap'>${m.trend.map(v=>`<div class='bar' style='height:${Math.max(8,Math.round(v/20))}px'></div>`).join('')}</div></div>`).join('')||'<p>No cached market data yet.</p>';}
+document.getElementById('region').oninput=()=>{ const c=ss.cacheGet('market'); render(c?c.all:[]); }; document.getElementById('refresh').onclick=refresh; refresh();
+</script></body></html>

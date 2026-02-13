@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Guides</title></head>
+<body><header class='topbar'><h1>Guides</h1></header><main class='container'><div class='card'><input id='q' placeholder='Search crop/livestock'><div id='list'></div></div></main>
+<script src='js/common.js'></script><script>
+const data=[
+{name:'Maize',stages:['Germination','Vegetative','Flowering','Maturity'],schedule:'NPK week 2, top-dress week 6',care:'Weed every 2 weeks, scout armyworm'},
+{name:'Beans',stages:['Emergence','Leaf','Flower','Pod Fill'],schedule:'DAP at planting, foliar feed at flowering',care:'Avoid waterlogging, rotate fields'},
+{name:'Dairy Cattle',stages:['Calf','Heifer','Lactating'],schedule:'Balanced feed morning/evening',care:'Vaccinate and deworm quarterly'}
+];
+function render(){ const q=(document.getElementById('q').value||'').toLowerCase();
+const out=data.filter(x=>x.name.toLowerCase().includes(q)).map(g=>`<div class='card'><h3>${g.name}</h3><p>${g.stages.join(' → ')}</p><p>${g.schedule}</p><p>${g.care}</p></div>`).join('');
+document.getElementById('list').innerHTML=out; ss.cacheSet('guides',data); }
+document.getElementById('q').oninput=render; render();
+</script></body></html>

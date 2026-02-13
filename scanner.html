@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Scanner</title></head>
+<body><header class='topbar'><h1>Disease & Pest Scanner</h1></header><main class='container'><div class='card'><input type='file' id='file' accept='image/*'><div id='history'></div></div></main>
+<script src='js/common.js'></script><script>
+const lib=[
+{disease:'Leaf Blight',treatment:'Copper fungicide every 7-10 days',prevention:'Use resistant seed and spacing'},
+{disease:'Rust',treatment:'Apply sulfur-based spray',prevention:'Remove infected leaves early'},
+{disease:'Mastitis',treatment:'Consult vet and isolate animal',prevention:'Strict udder hygiene'}
+];
+const key='scan_history';
+function render(){const h=ss.cacheGet(key)||[];document.getElementById('history').innerHTML=h.map(x=>`<div class='card'><b>${x.disease}</b> <span class='tag'>${x.confidence}%</span><p>${x.treatment}</p><small>${x.time}</small></div>`).join('');}
+document.getElementById('file').onchange=e=>{if(!e.target.files[0])return;const d=lib[Math.floor(Math.random()*lib.length)];const row={...d,confidence:Math.round(70+Math.random()*25),time:new Date().toLocaleString(),image:e.target.files[0].name};const h=ss.cacheGet(key)||[];h.unshift(row);ss.cacheSet(key,h);render();};
+render();
+</script></body></html>

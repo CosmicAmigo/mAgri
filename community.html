@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Community</title></head>
+<body><header class='topbar'><h1>Community & Trading</h1></header><main class='container'>
+<div class='card'><h3>Create sale post</h3><input id='title' placeholder='Title'><div class='row'><input id='produce' placeholder='Produce'><input id='price' type='number' placeholder='Price'></div><textarea id='desc' placeholder='Details'></textarea><button id='postBtn'>Post</button></div>
+<div class='card'><h3>Chat / Negotiation</h3><div class='row'><input id='msg' placeholder='Message to buyer/seller'><input id='offer' type='number' placeholder='Offer'></div><button id='sendBtn'>Send Message</button><div id='chat'></div></div>
+<div id='posts'></div></main>
+<script src='js/common.js'></script><script>
+function profile(){ return JSON.parse(localStorage.getItem('ss_profile')||'{"name":"Farmer"}'); }
+function posts(){ return ss.cacheGet('posts')||[]; }
+function setPosts(v){ ss.cacheSet('posts',v); }
+function render(){ const p=posts(); document.getElementById('posts').innerHTML=p.map((x,i)=>`<div class='card'><b>${x.title}</b><p>${x.produce} - KES ${x.price}</p><p>${x.desc||''}</p><p>by ${x.by}</p><button onclick='like(${i})'>👍 ${x.likes||0}</button><select onchange='status(${i},this.value)'><option ${x.status==='open'?'selected':''}>open</option><option ${x.status==='negotiating'?'selected':''}>negotiating</option><option ${x.status==='sold'?'selected':''}>sold</option></select></div>`).join('');
+const c=ss.cacheGet('chat')||[]; document.getElementById('chat').innerHTML=c.map(m=>`<p>${m.time}: ${m.text} ${m.offer?`(Offer: KES ${m.offer})`:''}</p>`).join(''); }
+window.like=i=>{ const p=posts(); p[i].likes=(p[i].likes||0)+1; setPosts(p); render(); }
+window.status=(i,s)=>{ const p=posts(); p[i].status=s; setPosts(p); render(); }
+document.getElementById('postBtn').onclick=()=>{ const p=posts(); p.unshift({title:title.value,produce:produce.value,price:price.value,desc:desc.value,by:profile().name,status:'open',likes:0}); setPosts(p); render(); }
+document.getElementById('sendBtn').onclick=()=>{ const c=ss.cacheGet('chat')||[]; c.push({text:msg.value,offer:offer.value,time:new Date().toLocaleTimeString()}); ss.cacheSet('chat',c); render(); }
+render();
+</script></body></html>

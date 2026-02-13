@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Planner</title></head>
+<body><header class='topbar'><h1>Smart Farm Planner</h1></header><main class='container'><div class='card'><input id='size' type='number' placeholder='Farm size (acres)' value='2'><input id='region' placeholder='Region'><select id='season'><option>Long rains</option><option>Short rains</option><option>Dry season</option></select><button id='gen'>Generate Plan</button><div id='out'></div></div></main>
+<script src='js/common.js'></script><script>
+function gen(){ const size=Number(document.getElementById('size').value||1); const season=document.getElementById('season').value; const crops=season.includes('Dry')?['Millet','Cassava','Cowpeas']:['Maize','Beans','Sorghum']; const yieldT=(size*1.9).toFixed(1); const profit=Math.round(yieldT*47000*0.35);
+const html=`<p>Crops: ${crops.join(', ')}</p><p>Estimated yield: ${yieldT} tons</p><p>Projected profit: KES ${profit}</p><p>Tip: Intercrop legumes to improve soil health.</p>`;
+document.getElementById('out').innerHTML=html; ss.cacheSet('plan',html);} document.getElementById('gen').onclick=gen; document.getElementById('out').innerHTML=ss.cacheGet('plan')||'';
+</script></body></html>

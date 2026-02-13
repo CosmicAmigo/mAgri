@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f7a1f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Shamba Smart</title>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Shamba Smart</h1>
+    <p>Fast farming info + trading for low-end phones</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Farmer Login</h2>
+      <input id="name" placeholder="Name" />
+      <input id="region" placeholder="Region (e.g. Nairobi)" />
+      <button id="loginBtn">Continue</button>
+      <small>Saved on this phone for quick access.</small>
+    </section>
+
+    <section class="grid-links">
+      <a href="guides.html" class="nav-card">Crop & Livestock Guide</a>
+      <a href="scanner.html" class="nav-card">Disease & Pest Scanner</a>
+      <a href="weather.html" class="nav-card">Weather + Advice</a>
+      <a href="market.html" class="nav-card">Market Prices</a>
+      <a href="community.html" class="nav-card">Community & Trading</a>
+      <a href="planner.html" class="nav-card">Smart Farm Planner</a>
+      <a href="alerts.html" class="nav-card">Notifications</a>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    document.getElementById('loginBtn').onclick = () => {
+      const profile = {
+        name: document.getElementById('name').value || 'Farmer',
+        region: document.getElementById('region').value || 'Nairobi'
+      };
+      localStorage.setItem('ss_profile', JSON.stringify(profile));
+      alert('Profile saved');
+    };
+  </script>
+</body>
+</html>

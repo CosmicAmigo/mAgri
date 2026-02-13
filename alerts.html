@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Alerts</title></head>
+<body><header class='topbar'><h1>Notifications</h1></header><main class='container'><div class='card'><button id='refresh'>Refresh Alerts</button><div id='alerts'></div></div></main>
+<script src='js/common.js'></script><script>
+function refresh(){ const profile=JSON.parse(localStorage.getItem('ss_profile')||'{"region":"Nairobi"}'); const market=ss.cacheGet('market')?.all||[]; const chat=ss.cacheGet('chat')||[];
+const top=market.filter(x=>x.region===profile.region).slice(0,2); const list=[`You have ${chat.length} message(s).`,...top.map(m=>`${m.commodity} in ${m.region}: KES ${m.price}/kg`)];
+document.getElementById('alerts').innerHTML=list.map(x=>`<p class='card'>${x}</p>`).join(''); ss.cacheSet('alerts',list);} document.getElementById('refresh').onclick=refresh; refresh();
+</script></body></html>

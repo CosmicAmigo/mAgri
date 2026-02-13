@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='stylesheet' href='styles.css'><title>Weather</title></head>
+<body><header class='topbar'><h1>Weather & Pest Alerts</h1></header><main class='container'><div class='card'><button id='load'>Refresh Weather</button><div id='w'></div></div></main>
+<script src='js/common.js'></script><script>
+async function load(){
+try{
+const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:7000}));
+const lat=pos.coords.latitude, lon=pos.coords.longitude;
+const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,precipitation_probability_max&current=temperature_2m,wind_speed_10m&timezone=auto`;
+const w=await fetch(url).then(r=>r.json());
+const rain=w.daily.precipitation_probability_max[0]; const temp=w.daily.temperature_2m_max[0];
+const advice=rain>70?'Heavy rain likely: improve drainage and pause spraying':'Good field window: continue planting and monitor soil moisture';
+const pest=(temp>28&&rain>55)?'High Fall Armyworm risk: scout twice weekly':'Moderate aphid risk: use preventive neem spray';
+const html=`<p>Current temp: ${w.current.temperature_2m}°C</p><p>${advice}</p><p class='tag'>${pest}</p>`;
+ss.cacheSet('weather',html); document.getElementById('w').innerHTML=html;
+}catch{ document.getElementById('w').innerHTML=ss.cacheGet('weather')||'<p>Offline and no cache yet.</p>'; }
+}
+document.getElementById('load').onclick=load; load();
+</script></body></html>
